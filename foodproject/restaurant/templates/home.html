@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Menu</h2>
+
+<div class="row">
+
+{% for food in foods %}
+
+<div class="col-md-3">
+
+<div class="card">
+
+<!-- <img src="{{food.image.url}}" class="card-img-top"> -->
+ {% if food.image %}
+<img src="{{ food.image.url }}" class="card-img-top">
+{% endif %}
+
+<div class="card-body">
+
+<h5>{{food.name}}</h5>
+
+<p>₹{{food.price}}</p>
+
+<a href="/add-to-cart/{{food.id}}/" class="btn btn-primary">
+Add
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

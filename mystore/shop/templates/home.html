@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-3">
+
+<h4>Categories</h4>
+
+<ul class="list-group">
+
+<li class="list-group-item">
+<a href="/">All</a>
+</li>
+
+{% for category in categories %}
+
+<li class="list-group-item">
+
+<a href="/?category={{category.id}}">
+
+{{category.name}}
+
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+
+<div class="col-md-9">
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card">
+
+<img src="{{product.image.url}}" height="200">
+
+<div class="card-body">
+
+<h5>{{product.name}}</h5>
+
+<p>₹{{product.price}}</p>
+
+<a href="/add/{{product.id}}" class="btn btn-primary">
+
+Add to Cart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

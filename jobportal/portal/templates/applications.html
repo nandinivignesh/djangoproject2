@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Job Applications</h2>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Job</th>
+<th>Resume</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+
+{% for applicant in applicants %}
+
+<tr>
+
+<td>{{ applicant.name }}</td>
+
+<td>{{ applicant.email }}</td>
+
+<td>{{ applicant.job.title }}</td>
+
+<td>
+<a href="{{ applicant.resume.url }}" target="_blank">
+View Resume
+</a>
+</td>
+
+<td>{{ applicant.status }}</td>
+
+<td>
+
+<a href="/shortlist/{{ applicant.id }}/" class="btn btn-warning btn-sm">
+Shortlist
+</a>
+
+<a href="/schedule/{{ applicant.id }}/" class="btn btn-success btn-sm">
+Schedule Interview
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Your Cart</h2>
+
+<table class="table">
+
+<tr>
+<th>Food</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Total</th>
+</tr>
+
+{% for food in foods %}
+
+<tr>
+
+<td>{{food.name}}</td>
+<td>{{food.price}}</td>
+<td>{{food.qty}}</td>
+<td>{{food.subtotal}}</td>
+
+<td>
+
+<a href="/decrease/{{food.id}}/" class="btn btn-danger btn-sm">−</a>
+
+{{food.qty}}
+
+<a href="/increase/{{food.id}}/" class="btn btn-success btn-sm">+</a>
+
+</td>
+
+</tr>
+
+
+{% endfor %}
+
+</table>
+
+<h4>Total: ₹{{total}}</h4>
+
+<a href="/checkout/" class="btn btn-success">
+Checkout
+</a>
+
+{% endblock %}

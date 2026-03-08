@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Your Cart</h3>
+
+<table class="table">
+
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>{{item.product.name}}</td>
+
+<td>₹{{item.product.price}}</td>
+
+<td>
+
+<a href="/decrease/{{item.id}}" class="btn btn-danger">-</a>
+
+{{item.quantity}}
+
+<a href="/increase/{{item.id}}" class="btn btn-success">+</a>
+
+</td>
+
+<td>₹{{item.subtotal}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h4>Total: ₹{{total}}</h4>
+
+<a href="/checkout/" class="btn btn-primary">Checkout</a>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Post a Job</h2>
+
+<div class="card p-4">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Job Title</label>
+<input type="text" name="title" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Company Name</label>
+<input type="text" name="company" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Location</label>
+<input type="text" name="location" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Salary</label>
+<input type="text" name="salary" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Job Description</label>
+<textarea name="description" class="form-control" rows="4"></textarea>
+</div>
+
+<button class="btn btn-success">
+Post Job
+</button>
+
+<a href="/" class="btn btn-secondary">
+Cancel
+</a>
+
+</form>
+
+</div>
+
+{% endblock %}

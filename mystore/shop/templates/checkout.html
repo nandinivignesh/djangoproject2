@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Checkout</h3>
+
+<h4>Total Amount: ₹{{total}}</h4>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>Name</label>
+
+<input type="text" name="name" class="form-control" required>
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Address</label>
+
+<textarea name="address" class="form-control" required></textarea>
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Pincode</label>
+
+<input type="text" name="pincode" class="form-control" required>
+
+</div>
+
+
+<button id="rzp-button1" class="btn btn-primary">
+Pay with Razorpay
+</button>
+
+<br><br>
+
+<a href="/invoice/" class="btn btn-success">
+Generate Invoice
+</a>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+
+"key": "{{razorpay_key}}",
+
+"amount": "{{total}}00",
+
+"currency": "INR",
+
+"name": "MyStore",
+
+"description": "Test Payment",
+
+"order_id": "{{razorpay_order_id}}",
+
+"handler": function (response){
+
+alert("Payment Successful");
+
+window.location.href="/invoice/";
+
+},
+
+"modal": {
+
+"ondismiss": function(){
+
+alert("Payment Cancelled");
+
+}
+
+}
+
+};
+
+var rzp1 = new Razorpay(options);
+
+document.getElementById('rzp-button1').onclick = function(e){
+
+rzp1.open();
+
+e.preventDefault();
+
+}
+
+</script>
+
+{% endblock %}
